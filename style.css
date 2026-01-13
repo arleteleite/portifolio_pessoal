@@ -1,0 +1,546 @@
+/* =========================================
+   1. VARIÁVEIS E RESET
+   Aqui definimos as cores e tiramos as margens padrão do navegador.
+   ========================================= */
+:root {
+  /* Cores inspiradas no layout clean */
+  --bg-color: #ffffff;
+  --text-main: #111111; /* Preto quase absoluto para leitura */
+  --text-secondary: #666666; /* Cinza para textos de apoio */
+  --accent-gray: #f2f3f5; /* Aquele cinza claro do fundo do box "CONTENT" */
+  --accent-color: #e63946; /* Uma cor de destaque (vermelho/coral) para botões */
+
+  /* Fontes */
+  --font-main: "Inter", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Garante que o padding não aumente a largura dos elementos */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased; /* Deixa a fonte mais nítida no Mac/iPhone */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+/* =========================================
+   1. NOVO CABEÇALHO FIXO (Sticky)
+   ========================================= */
+.sticky-nav {
+  position: fixed; /* Fixa no topo da tela */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* Garante que fique acima de tudo */
+  background: rgba(
+    255,
+    255,
+    255,
+    0.9
+  ); /* Fundo branco levemente transparente */
+  backdrop-filter: blur(10px); /* Efeito de vidro fosco (blur) */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1rem 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between; /* Logo na esquerda, Menu na direita */
+  align-items: center;
+}
+
+.sticky-nav .logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.sticky-nav .logo span {
+  color: var(--text-secondary); /* O ".dev" fica cinza */
+}
+
+.sticky-nav ul {
+  display: flex;
+  gap: 2rem;
+}
+
+.sticky-nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.sticky-nav a:hover {
+  color: var(--accent-color); /* Fica vermelho/destaque ao passar o mouse */
+}
+
+/* =========================================
+   2. TIPOGRAFIA GERAL
+   O segredo do estilo "Editorial"
+   ========================================= */
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tagline,
+.author {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em; /* Letras espaçadas para elegância */
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.number-big {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #e0e0e0; /* Cinza bem claro para o número de fundo */
+  display: block;
+  line-height: 1;
+}
+
+/* =========================================
+   3. LAYOUT PRINCIPAL
+   ========================================= */
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* =========================================
+   4. HERO SECTION (A Capa)
+   ========================================= */
+.hero-section {
+  min-height: 90vh; /* Ocupa 90% da altura da tela */
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+  align-items: center;
+  gap: 4rem;
+  padding: 4rem 0;
+}
+
+.hero-text h1 {
+  font-size: 4rem; /* Texto bem grande */
+  letter-spacing: 3.15px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-text p {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 400px;
+  margin-bottom: 2rem;
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.main-img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  z-index: 2; /* Fica na frente */
+}
+
+/* =========================================
+   5. TABLE OF CONTENTS (O Menu/Sumário)
+   Essa é a parte central do seu layout de referência
+   ========================================= */
+.table-of-contents {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr; /* Coluna esquerda menor, direita maior */
+  gap: 0; /* Sem espaço entre elas, para parecer conectado */
+  margin: 4rem 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+/* O Cartão Cinza da Esquerda ("CONTENT") */
+.toc-card {
+  background-color: var(--accent-gray); /* Fundo cinza claro  */
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.toc-card h2 {
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: #fa7369;
+  color: #fff;
+  padding: 1rem 2rem;
+  border-radius: 6px;
+  margin-top: 2rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-color); /* Muda de cor ao passar o mouse */
+}
+
+/* A Lista da Direita */
+.toc-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 2.5rem;
+  border-bottom: 1px solid #eee; /* Linhas divisórias  */
+  transition: background 0.2s;
+}
+
+.toc-item:last-child {
+  border-bottom: none;
+}
+
+.toc-item:hover {
+  background-color: #fafafa;
+}
+
+.toc-item .number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ccc;
+  margin-right: 2rem;
+  margin-top: -5px; /* Ajuste fino para alinhar com o título */
+}
+
+.toc-item h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.toc-item p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   6. SEÇÕES DE CONTEÚDO (Projetos e Sobre)
+   ========================================= */
+.content-block {
+  padding: 6rem 0;
+}
+
+.block-header {
+  margin-bottom: 4rem;
+  border-top: 2px solid var(--text-main); /* Linha grossa preta no topo do título */
+  padding-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.text-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+/* =========================================
+   NOVA SEÇÃO SOBRE (Texto + Foto)
+   ========================================= */
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr; /* Texto ocupa mais espaço que a foto */
+  gap: 80px; /* Um espaço generoso entre texto e foto */
+  align-items: center; /* Centraliza verticalmente */
+}
+
+/* Estilo dos blocos de texto */
+.text-group {
+  margin-bottom: 40px; /* Espaço entre os parágrafos */
+}
+
+.text-group h3 {
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  position: relative;
+  display: inline-block;
+}
+
+/* Detalhe visual: pequena linha vermelha abaixo dos títulos */
+.text-group h3::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background-color: var(--accent-color);
+  margin-top: 8px;
+}
+
+.text-group p {
+  font-size: 18px; /* Texto levemente maior para facilitar leitura */
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* Estilo da Foto */
+.about-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px; /* Cantos levemente arredondados */
+  box-shadow: 20px 20px 0px var(--bg-light); /* Uma "sombra" sólida cinza para estilo */
+  object-fit: cover;
+}
+
+/* Galeria de Projetos */
+.projects-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.project-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1rem 0;
+  transition: transform 0.3s;
+}
+
+.project-card:hover img {
+  transform: scale(1.02); /* Leve zoom ao passar o mouse */
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tag {
+  background: #eee;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* =========================================
+    9. NOVO RODAPÉ (Footer)
+    ========================================= */
+.site-footer {
+  background-color: #111; /* Fundo escuro para contraste */
+  color: #fff;
+  padding: 5rem 0 2rem;
+  margin-top: 4rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr; /* Coluna 1 maior que as outras */
+  gap: 4rem;
+}
+
+.footer-col h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.footer-col p {
+  color: #888; /* Cinza médio para texto no fundo preto */
+  margin-bottom: 1.5rem;
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  color: #fff;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+/* Link de E-mail Grande */
+.email-link {
+  font-size: 1.25rem;
+  color: #fff;
+  border-bottom: 1px solid #333;
+  padding-bottom: 5px;
+}
+
+.email-link:hover {
+  border-bottom-color: #fff;
+}
+
+/* Links Sociais */
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #aaa;
+}
+
+.social-links a:hover {
+  color: #fff;
+  transform: translateX(5px); /* Move levemente para direita */
+}
+
+/* =========================================
+   AJUSTES PARA DASHBOARDS POWER BI
+   ========================================= */
+
+/* Transforma a galeria em 1 coluna só para dar espaço aos relatórios */
+.projects-gallery.single-col {
+  grid-template-columns: 1fr; /* Uma coluna ocupando tudo */
+  max-width: 1000px; /* Limita a largura para não ficar exagerado em telas gigantes */
+  margin: 0 auto; /* Centraliza */
+}
+
+/* Container que mantem a proporção do vídeo/dashboard */
+.dashboard-wrapper {
+  position: relative;
+  width: 100%;
+  /* Define a proporção 16:9 (padrão de monitores e TV) */
+  aspect-ratio: 16 / 9;
+  background-color: #f0f0f0; /* Fundo cinza enquanto carrega */
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid #eee;
+}
+
+/* Faz o iframe ocupar todo o espaço do container */
+.dashboard-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================
+   CONFIGURAÇÃO DO CARROSSEL (SWIPER)
+   ========================================= */
+
+.swiper {
+  width: 100%;
+  max-width: 1000px; /* Limita a largura para não ficar gigante */
+  padding-bottom: 50px; /* Espaço para as bolinhas da paginação não ficarem em cima do texto */
+}
+
+/* Personalizando as Setas (Arrows) */
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--accent-color); /* Usa o seu vermelho definido nas variáveis */
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.8
+  ); /* Fundo branquinho para dar contraste */
+  width: 50px;
+  height: 50px;
+  border-radius: 50%; /* Deixa redonda */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Afasta as setas um pouco do conteúdo */
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 20px; /* Tamanho do ícone da seta */
+  font-weight: bold;
+}
+
+/* Personalizando as Bolinhas (Pagination) */
+.swiper-pagination-bullet-active {
+  background-color: var(--accent-color);
+}
+
+/* Garante que o mouse funcione para arrastar (exceto em cima do iframe) */
+.swiper-slide {
+  cursor: grab;
+}
+
+.swiper-slide:active {
+  cursor: grabbing;
+}
+
+/* =========================================
+   7. RESPONSIVIDADE (Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+  .hero-section {
+    grid-template-columns: 1fr; /* Vira uma coluna só */
+    text-align: center;
+    padding-top: 2rem;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .table-of-contents {
+    grid-template-columns: 1fr; /* Empilha o menu */
+  }
+
+  .toc-card {
+    padding: 2rem;
+  }
+
+  .text-columns {
+    grid-template-columns: 1fr;
+  }
+
+  /* Responsividade do Footer para Celular */
+
+  .footer-container {
+    grid-template-columns: 1fr; /* Vira uma coluna só no celular */
+    gap: 3rem;
+  }
+
+  .sticky-nav ul {
+    gap: 1rem; /* Espaço menor entre links no celular */
+  }
+}
